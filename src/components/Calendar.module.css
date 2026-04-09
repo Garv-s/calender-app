@@ -1,0 +1,240 @@
+.calendarContainer {
+  background: white;
+  width: 100%;
+  max-width: 800px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15), 0 5px 15px rgba(0,0,0,0.05);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.spiralBinding {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.spiralLoop {
+  width: 8px;
+  height: 25px;
+  background: linear-gradient(135deg, #e0e0e0 0%, #a0a0a0 50%, #606060 100%);
+  border-radius: 4px;
+  box-shadow: inset 1px 1px 2px rgba(255,255,255,0.7), 1px 2px 3px rgba(0,0,0,0.4);
+  border: 1px solid #777;
+}
+
+.heroSection {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  background-color: #333;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.monthControls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 5;
+}
+
+.controlButton {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.controlButton:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.heroWave {
+  position: absolute;
+  bottom: -1px; /* Avoid gap */
+  left: 0;
+  width: 100%;
+}
+
+.heroWaveSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+  fill: var(--primary);
+}
+
+.heroText {
+  position: absolute;
+  bottom: 30px;
+  right: 40px;
+  color: white;
+  text-align: right;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  line-height: normal;
+}
+
+.year {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.month {
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.bottomSection {
+  display: flex;
+  flex-direction: row;
+  padding: 40px;
+  gap: 40px;
+}
+
+.notesSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.notesTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: var(--foreground);
+}
+
+.notesInput {
+  flex: 1;
+  border: none;
+  resize: none;
+  background: transparent;
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 35px;
+  outline: none;
+  background-image: repeating-linear-gradient(transparent, transparent 34px, #e5e5e5 34px, #e5e5e5 35px);
+  color: #444;
+  min-height: 250px;
+}
+
+.gridSection {
+  flex: 1.2;
+}
+
+.daysHeader {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.dayName {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.dayNameWeekend {
+  color: var(--primary);
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 15px 0;
+}
+
+.dayCellWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dayCell {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.dayCell.otherMonth {
+  color: #ccc;
+  font-weight: 400;
+}
+
+.dayCell.weekend.currentMonth {
+  color: var(--primary);
+}
+
+.dayCell:hover:not(.selected) {
+  background-color: rgba(18, 143, 220, 0.15); /* Transparent selector */
+}
+
+.dayCell.selected {
+  background-color: rgba(18, 143, 220, 0.45); /* Transparent selector */
+  color: #000;
+  box-shadow: 0 4px 10px rgba(18, 143, 220, 0.2);
+}
+
+@media (max-width: 768px) {
+  .bottomSection {
+    flex-direction: column;
+    padding: 25px;
+    gap: 30px;
+  }
+  
+  .heroSection {
+    height: 300px;
+  }
+  
+  .heroText {
+    right: 25px;
+  }
+}
+
+@keyframes flipPageFold {
+  0% { transform: perspective(1000px) rotateX(-90deg); transform-origin: top; opacity: 0; }
+  100% { transform: perspective(1000px) rotateX(0deg); transform-origin: top; opacity: 1; }
+}
+
+.pageFlipAnimation {
+  animation: flipPageFold 0.6s cubic-bezier(0.175, 0.885, 0.32, 1) forwards;
+}
